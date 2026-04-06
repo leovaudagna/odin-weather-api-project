@@ -153,3 +153,81 @@ footer {
     background-color: #404040;
     margin-top: auto;
 }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    body {
+        height: auto;
+    }
+
+    /* HEADER */
+    #header {
+        height: 200px;
+        padding: 10px;
+        text-align: center;
+    }
+
+    #header i {
+        display: block;
+    }
+
+    #header div {
+        flex-direction: column;
+        width: 95%;
+        gap: 10px;
+        border: none;
+    }
+
+    /* El span pasa a ser contenedor flexible */
+    #header span {
+        display: flex;
+        align-items: center;
+        width: 90%;
+        border: solid 2px rgb(179, 177, 177);
+        border-radius: 30px;
+        padding: 5px 10px;
+    }
+
+    /* El input ocupa todo el espacio disponible */
+    #header input {
+        width: 100%;
+        padding: 10px;
+    }
+
+    /* El botón pasa abajo y ocupa todo el ancho */
+    #header button {
+        width: 100%;
+        padding: 10px;
+    }
+    /* HOY */
+    #clima-hoy {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    #clima-hoy img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* PROXIMOS DIAS */
+    #clima-proximos-dias {
+        flex-direction: column;
+    }
+
+    #clima-proximos-dias > div {
+        min-width: 100%;
+    }
+
+    #clima-proximos-dias div img {
+        width: 80px;
+        height: 80px;
+    }
+
+    h3 {
+        font-size: 1.4rem;
+    }
+
+}
