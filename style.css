@@ -183,6 +183,8 @@ footer {
         height: 200px;
         padding: 10px;
         text-align: center;
+        display: flex;
+        flex-direction: column;
     }
 
     #header i {
@@ -194,6 +196,10 @@ footer {
         width: 95%;
         gap: 10px;
         border: none;
+    }
+
+    #header > button {
+        max-width: 200px;
     }
 
     /* El span pasa a ser contenedor flexible */
