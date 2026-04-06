@@ -1,11 +1,22 @@
 let apiKey = 'YQC6FY7M4K83AW58YNZWZQAM7';
-let urlBase = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/San%20Jeronimo%20Norte?unitGroup=metric&key=${apiKey}`;
+let lugarBase = 'San Jeronimo Norte';
+let centigrado = true;
+let unidad = centigrado ? 'metric' : 'us';
+let urlBase = getUrlBase(lugarBase, unidad, apiKey);
+
+function getUrlBase(l, u, a){
+    let lugar = encodeURIComponent(l);
+    let unidad = u;
+    let apiKey = a;
+    return `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${lugar}?unitGroup=${unidad}&key=${apiKey}`;
+}
 
 //DOM
 //HEADER
 
 let inputLugar = document.getElementById('input-lugar');
 let buttonBuscar = document.getElementById('button-buscar');
+let buttonCambiarUnidad = document.getElementById('button-cambiar-unidad');
 
 //HOY
 let localidadHoy = document.getElementById('localidad');
@@ -56,11 +67,33 @@ async function getDataServidor(url){
 }
 
 buttonBuscar.addEventListener('click', buscarLocalidad);
+buttonCambiarUnidad.addEventListener('click', cambiarUnidad);
 
 function buscarLocalidad(){
-    let lugar = encodeURIComponent(inputLugar.value);    
-    let nuevoURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${lugar}?unitGroup=metric&key=YQC6FY7M4K83AW58YNZWZQAM7`
-    renderDatos(nuevoURL);
+    lugarBase = inputLugar.value;    
+    urlBase = getUrlBase(lugarBase, unidad, apiKey);
+    renderDatos(urlBase);
+}
+
+function cambiarUnidad(){
+
+    //boton
+    let cButton = document.getElementById('c');
+    let fButton = document.getElementById('f');
+
+    centigrado = !centigrado;
+    unidad = centigrado ? 'metric' : 'us';
+
+    if (centigrado) {
+        cButton.classList.add('temperature-active');
+        fButton.classList.remove('temperature-active');
+    } else {
+        fButton.classList.add('temperature-active');
+        cButton.classList.remove('temperature-active');
+    }
+
+    urlBase = getUrlBase(lugarBase, unidad, apiKey);  
+    renderDatos(urlBase);
 }
 
 
@@ -68,13 +101,13 @@ function renderHoy(data){
     localidadHoy.innerText = data.address;
     hoyFecha.innerText = renderFecha(data, 0);
     hoyImagen.src = renderImg(data.days[0].icon);
-    hoyTemperatura.innerText = `Temperatura actual: ${data.currentConditions.temp} °C`;
+    hoyTemperatura.innerText = `Temperatura actual: ${data.currentConditions.temp} ${centigrado ? '°C' : '°F'}`;
     
-    hoyTemperaturaMaxMin.children[0].innerText = `${data.days[0].tempmax} °C`;
-    hoyTemperaturaMaxMin.children[1].innerText = `${data.days[0].tempmin} °C`;
+    hoyTemperaturaMaxMin.children[0].innerText = `${data.days[0].tempmax} ${centigrado ? '°C' : '°F'}`;
+    hoyTemperaturaMaxMin.children[1].innerText = `${data.days[0].tempmin} ${centigrado ? '°C' : '°F'}`;
 
     hoyHumedad.innerText = `Humedad: ${data.currentConditions.humidity}%`;
-    hoySensacionTermica.innerText = `Sensación térmica: ${data.currentConditions.feelslike} °C`;
+    hoySensacionTermica.innerText = `Sensación térmica: ${data.currentConditions.feelslike} ${centigrado ? '°C' : '°F'}`;
     hoyViento.innerText = `Viento: ${data.currentConditions.windspeed} km/h`;
 }
 
@@ -87,8 +120,8 @@ function renderProximosDias(dataURL, dias){
             <img src=${renderImg(dataURL.days[dia].icon)} alt="">
             <h4>${renderFecha(dataURL, dia)}</h4>
             <div class="temp">
-                <p>${dataURL.days[dia].tempmax} °C</p>/
-                <p>${dataURL.days[dia].tempmin} °C</p>
+                <p>${dataURL.days[dia].tempmax} ${centigrado ? '°C' : '°F'}</p>/
+                <p>${dataURL.days[dia].tempmin} ${centigrado ? '°C' : '°F'}</p>
             </div>
         `
         proximosDiasContainer.append(diaContainer);       

@@ -69,6 +69,23 @@ body {
     background-color: #404040;
 }
 
+#header #button-cambiar-unidad {
+    margin-left: 8px;
+    font-weight: 600;
+    color: #ffffff;
+    display: flex;
+    gap: 35px;    
+}
+
+.temperature-active {
+    font-weight: bold;
+    color: rgb(38, 218, 83);
+}
+
+#header #button-cambiar-unidad:hover {
+    background-color: #303030;
+}
+
 /* HOY */
 #clima-hoy {
     display: flex;
@@ -200,6 +217,9 @@ footer {
         width: 100%;
         padding: 10px;
     }
+
+    
+
     /* HOY */
     #clima-hoy {
         flex-direction: column;
