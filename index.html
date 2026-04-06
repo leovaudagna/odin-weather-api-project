@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <div id="header">
+        <div>
+            <span><i class="fa-solid fa-magnifying-glass"></i><input id="input-lugar" type="text" placeholder="Ingresa una localidad"></span>
+            <button id="button-buscar">BUSCAR</i></button>
+        </div>
+    </div>
+
+    <div id="clima-hoy">
+        <div>
+            <h3 id="localidad">-</h3>
+            <h4 id="hoy-fecha">-</h4>
+            <img id="hoy-imagen" src="./assets/cloudy.svg" alt="">
+        </div>
+        <div>
+            <h4 id="hoy-temperatura">Ahora:&nbsp</h4>
+            <div id="hoy-max-min" class="temp">
+                <p>-</p>/<p>-</p>
+            </div>
+            <p id="hoy-humedad">Humedad:&nbsp</p>
+            <p id="hoy-sensacion">Sensación térmica:&nbsp</p>
+            <p id="hoy-viento">Viento:&nbsp</p>
+        </div>
+    </div>
+
+    <div id="clima-proximos-dias">
+        
+    </div>
+
+    <footer>
+        The Odin Project - Leonardo Vaudagna
+    </footer>
+    
+    <script src="script.js" defer></script>
+</body>  
+
+</html>
